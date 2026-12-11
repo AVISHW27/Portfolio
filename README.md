@@ -76,15 +76,27 @@ On phones and tablets the top menu is replaced by the normal hamburger menu, whi
 
 ## Update the portfolio
 
-All portfolio pages are in `docs/portfolio/`. Each file has a comment at the top that explains what to copy.
+The whole portfolio page is built from **one file**: `docs/portfolio/index.md`.
+Everything is in the block at the top of that file (between the two `---` lines), with comments.
 
-| I want to... | Edit this file | What to do |
-|---|---|---|
-| Change my photo | `docs/assets/` + `docs/portfolio/index.md` | Upload `profile.jpg` to `docs/assets/`, then change `profile.svg` to `profile.jpg` |
-| Change intro, skills or numbers | `docs/portfolio/index.md` | Edit the text; copy a `<span class="chip">...</span>` for a new skill |
-| Add a new job | `docs/portfolio/experience.md` | Copy one `<div class="tl-item" markdown>` ... `</div>` block to the top |
-| Add a project | `docs/portfolio/projects.md` | Copy one card (from `-   :material-...` to its link), keep the 4-space indentation |
-| Add a certification | `docs/portfolio/certifications.md` | Copy one card and change it |
+| I want to... | What to change in `docs/portfolio/index.md` |
+|---|---|
+| Change my photo | Upload the photo to `docs/assets/` (GitHub: open the folder → **Add file → Upload files**), then set `photo: assets/your-photo.jpg` |
+| Change name, tagline, intro | `name_first`, `name_last`, `tagline`, `intro` |
+| Change the typing words | the list under `typing_roles` |
+| Hide or change the green badge | `availability: show: false` or change `text` |
+| Add email or a CV download button | fill `email:` or `cv:` under `links` (upload the CV PDF to `docs/assets/` first) |
+| Change the number tiles | the list under `stats` |
+| Add a skill | add the word inside the `items: [ ... ]` list of the right group |
+| Add a job | copy one `- role:` block under `experience` and paste it at the top |
+| Add a project | copy one `- title:` block under `projects` (`type: personal` or `professional`) |
+| Add a certification | copy one `- name:` block under `certifications`; change `status` to `Certified` when done |
+
+YAML rules: use spaces (not tabs), keep the indentation, and put text in quotes if it contains a colon `:`.
+If the site does not update after a commit, open the **Actions** tab: a red cross usually means a YAML indentation mistake.
+
+Advanced: the page layout is in `overrides/portfolio.html`, colors in `docs/stylesheets/portfolio.css`
+(change `--pf-accent` at the top), and animations in `docs/javascripts/portfolio.js`.
 
 ## Customise the look
 

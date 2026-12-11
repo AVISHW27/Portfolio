@@ -1,0 +1,223 @@
+{#-
+  Portfolio landing page.
+  You never need to edit this file: all content comes from the front matter
+  at the top of docs/portfolio/index.md.
+-#}
+{% extends "main.html" %}
+
+{% macro icon(name) -%}
+  {%- include ".icons/" ~ name ~ ".svg" -%}
+{%- endmacro %}
+
+{% block content %}
+{% set m = page.meta %}
+{% set links = m.links or {} %}
+<div class="pf" data-pf>
+
+  <!-- ================= HERO ================= -->
+  <section class="pf-hero" id="home">
+    <div class="pf-bg" aria-hidden="true"></div>
+    <div class="pf-wrap pf-hero__grid">
+
+      <div class="pf-hero__text">
+        <span class="pf-pill pf-reveal">{{ m.tagline }}</span>
+        <h1 class="pf-title pf-reveal">
+          <span class="pf-title__hi">Hi, I'm</span>
+          <span class="pf-title__name">{{ m.name_first }} {{ m.name_last }}</span>
+        </h1>
+        <p class="pf-typing pf-reveal" data-roles='{{ (m.typing_roles or []) | tojson }}'>
+          <span class="pf-typing__text">{{ (m.typing_roles or [""]) | first }}</span><span class="pf-typing__cursor">|</span>
+        </p>
+        <p class="pf-intro pf-reveal">{{ m.intro }}</p>
+        {% if m.location %}
+          <p class="pf-location pf-reveal">{{ icon("material/map-marker-outline") }} {{ m.location }}</p>
+        {% endif %}
+
+        <div class="pf-actions pf-reveal">
+          <a class="pf-btn pf-btn--primary" href="#projects">View Projects {{ icon("material/arrow-right") }}</a>
+          <a class="pf-btn" href="#contact">Contact Me</a>
+          {% if links.cv %}
+            <a class="pf-btn" href="{{ links.cv | url }}" download>{{ icon("material/download") }} Download CV</a>
+          {% endif %}
+        </div>
+
+        <div class="pf-social pf-reveal">
+          {% if links.github %}<a href="{{ links.github }}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">{{ icon("fontawesome/brands/github") }}</a>{% endif %}
+          {% if links.linkedin %}<a href="{{ links.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">{{ icon("fontawesome/brands/linkedin-in") }}</a>{% endif %}
+          {% if links.medium %}<a href="{{ links.medium }}" target="_blank" rel="noopener" aria-label="Medium" title="Medium">{{ icon("fontawesome/brands/medium") }}</a>{% endif %}
+          {% if links.email %}<a href="mailto:{{ links.email }}" aria-label="Email" title="Email">{{ icon("material/email-outline") }}</a>{% endif %}
+        </div>
+      </div>
+
+      <div class="pf-hero__photo pf-reveal">
+        <span class="pf-float pf-float--1" aria-hidden="true">&lt;/&gt;</span>
+        <span class="pf-float pf-float--2" aria-hidden="true">{ }</span>
+        <span class="pf-float pf-float--3" aria-hidden="true">SELECT *</span>
+        <span class="pf-float pf-float--4" aria-hidden="true">df.join()</span>
+        <span class="pf-square pf-square--1" aria-hidden="true"></span>
+        <span class="pf-square pf-square--2" aria-hidden="true"></span>
+        <div class="pf-ring">
+          <div class="pf-ring__spin" aria-hidden="true"></div>
+          <img src="{{ m.photo | url }}" alt="{{ m.name_first }} {{ m.name_last }}" class="pf-photo">
+        </div>
+        {% if m.availability and m.availability.show %}
+          <span class="pf-badge"><i></i>{{ m.availability.text }}</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <a href="#about" class="pf-scroll" aria-label="Scroll to About"><span></span></a>
+  </section>
+
+  <!-- ================= SECTION MENU ================= -->
+  <nav class="pf-menu" aria-label="Portfolio sections">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="pf-section" id="about">
+    <div class="pf-wrap">
+      <p class="pf-eyebrow">About me</p>
+      <h2 class="pf-h2">Building data platforms that teams can trust</h2>
+      <p class="pf-lead pf-reveal">{{ m.about }}</p>
+      <div class="pf-stats">
+        {% for s in m.stats or [] %}
+          <div class="pf-stat pf-reveal">
+            <span class="pf-stat__num" data-count="{{ s.number }}" data-suffix="{{ s.suffix }}">{{ s.number }}{{ s.suffix }}</span>
+            <span class="pf-stat__label">{{ s.label }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section class="pf-section pf-section--alt" id="skills">
+    <div class="pf-wrap">
+      <p class="pf-eyebrow">Skills</p>
+      <h2 class="pf-h2">Tools I work with</h2>
+      <div class="pf-skills">
+        {% for g in m.skills or [] %}
+          <div class="pf-card pf-reveal">
+            <h3 class="pf-h3">{{ g.group }}</h3>
+            <div class="pf-tags">{% for t in g["items"] %}<span class="pf-tag">{{ t }}</span>{% endfor %}</div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section class="pf-section" id="experience">
+    <div class="pf-wrap">
+      <p class="pf-eyebrow">Experience</p>
+      <h2 class="pf-h2">Where I have worked</h2>
+      <div class="pf-timeline">
+        {% for e in m.experience or [] %}
+          <div class="pf-job pf-reveal">
+            <span class="pf-job__dot" aria-hidden="true"></span>
+            <div class="pf-card">
+              <div class="pf-job__head">
+                <div>
+                  <h3 class="pf-h3">{{ e.role }}</h3>
+                  <p class="pf-job__company">{{ icon("material/briefcase-outline") }} {{ e.company }}</p>
+                </div>
+                <span class="pf-job__period">{{ e.period }}</span>
+              </div>
+              {% if e.summary %}<p class="pf-job__summary">{{ e.summary }}</p>{% endif %}
+              {% if e.points %}
+                <ul class="pf-list">{% for pt in e.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+              {% endif %}
+              {% if e.award %}<p class="pf-award">🏆 {{ e.award }}</p>{% endif %}
+              {% if e.tags %}<div class="pf-tags">{% for t in e.tags %}<span class="pf-tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="pf-section pf-section--alt" id="projects">
+    <div class="pf-wrap">
+      <p class="pf-eyebrow">Projects</p>
+      <h2 class="pf-h2">Things I have built</h2>
+      <div class="pf-filter" role="tablist">
+        <button class="pf-filter__btn is-active" data-filter="all" type="button">All</button>
+        <button class="pf-filter__btn" data-filter="personal" type="button">Personal</button>
+        <button class="pf-filter__btn" data-filter="professional" type="button">Professional</button>
+      </div>
+      <div class="pf-projects">
+        {% for p in m.projects or [] %}
+          <article class="pf-card pf-project pf-reveal" data-type="{{ p.type }}">
+            <div class="pf-project__top">
+              <span class="pf-project__icon">{{ icon(p.icon or "material/database") }}</span>
+              <span class="pf-project__type">{{ p.type | capitalize }}</span>
+            </div>
+            <h3 class="pf-h3">{{ p.title }}</h3>
+            <p class="pf-project__desc">{{ p.description }}</p>
+            <div class="pf-tags">{% for t in p.tags or [] %}<span class="pf-tag">{{ t }}</span>{% endfor %}</div>
+            {% if p.link %}
+              <a class="pf-project__link" href="{{ p.link }}" target="_blank" rel="noopener">{{ icon("fontawesome/brands/github") }} View code {{ icon("material/arrow-right") }}</a>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CERTIFICATIONS & EDUCATION ================= -->
+  <section class="pf-section" id="certifications">
+    <div class="pf-wrap">
+      <p class="pf-eyebrow">Certifications & Education</p>
+      <h2 class="pf-h2">Always learning</h2>
+      <div class="pf-certs">
+        {% for c in m.certifications or [] %}
+          <div class="pf-card pf-cert pf-reveal">
+            <span class="pf-cert__icon">{{ icon(c.icon or "material/certificate-outline") }}</span>
+            <div>
+              <h3 class="pf-h3">{{ c.name }}</h3>
+              <span class="pf-cert__status{% if c.status != 'Certified' %} is-progress{% endif %}">{{ c.status }}</span>
+            </div>
+          </div>
+        {% endfor %}
+        {% for ed in m.education or [] %}
+          <div class="pf-card pf-cert pf-reveal">
+            <span class="pf-cert__icon">{{ icon("material/school-outline") }}</span>
+            <div>
+              <h3 class="pf-h3">{{ ed.degree }}</h3>
+              <span class="pf-cert__detail">{{ ed.detail }}</span>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      {% if m.languages %}
+        <p class="pf-langs"><strong>Languages:</strong> {% for l in m.languages %}<span class="pf-tag">{{ l }}</span>{% endfor %}</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="pf-section pf-section--alt" id="contact">
+    <div class="pf-wrap">
+      <div class="pf-contact pf-reveal">
+        <p class="pf-eyebrow">Contact</p>
+        <h2 class="pf-h2">Let's talk data</h2>
+        <p class="pf-lead">Have a role, a project or a question about data platforms? Send me a message.</p>
+        <div class="pf-actions pf-actions--center">
+          {% if links.linkedin %}<a class="pf-btn pf-btn--primary" href="{{ links.linkedin }}" target="_blank" rel="noopener">{{ icon("fontawesome/brands/linkedin-in") }} Message on LinkedIn</a>{% endif %}
+          {% if links.email %}<a class="pf-btn" href="mailto:{{ links.email }}">{{ icon("material/email-outline") }} {{ links.email }}</a>{% endif %}
+          {% if links.github %}<a class="pf-btn" href="{{ links.github }}" target="_blank" rel="noopener">{{ icon("fontawesome/brands/github") }} GitHub</a>{% endif %}
+          {% if links.cv %}<a class="pf-btn" href="{{ links.cv | url }}" download>{{ icon("material/download") }} Download CV</a>{% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

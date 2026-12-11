@@ -48,6 +48,10 @@ theme:
 
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/portfolio.css
+
+extra_javascript:
+  - javascripts/portfolio.js
 
 markdown_extensions:
   - admonition
@@ -112,6 +116,9 @@ nav:
       - aws/index.md
   - Portfolio:
       - portfolio/index.md
-      - Experience: portfolio/experience.md
-      - Projects: portfolio/projects.md
-      - Certifications & Education: portfolio/certifications.md
+      - About: /Data_Engineering_Concept/portfolio/#about
+      - Skills: /Data_Engineering_Concept/portfolio/#skills
+      - Experience: /Data_Engineering_Concept/portfolio/#experience
+      - Projects: /Data_Engineering_Concept/portfolio/#projects
+      - Certifications: /Data_Engineering_Concept/portfolio/#certifications
+      - Contact: /Data_Engineering_Concept/portfolio/#contact
