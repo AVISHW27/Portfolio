@@ -32,6 +32,7 @@ theme:
         icon: material/weather-sunny
         name: Switch to light mode
   features:
+    - navigation.tabs          # left menu shows only the current topic
     - navigation.sections      # left menu grouped into sections
     - navigation.indexes       # section pages (sql/index.md) open on click
     - navigation.expand        # sub-menus expanded by default
@@ -104,21 +105,31 @@ nav:
   - Home: index.md
   - SQL:
       - sql/index.md
-      - Window Functions: sql/window-functions.md
-      - SCD Types: sql/scd-types.md
+      - Interview Questions:
+          - sql/interview-questions/index.md
+          - Window Functions: sql/interview-questions/window-functions.md
+          - SCD Types: sql/interview-questions/scd-types.md
+      - Concepts:
+          - sql/concepts/index.md
+          - Query Execution Order: sql/concepts/query-execution-order.md
   - PySpark:
       - pyspark/index.md
-      - Data Skew: pyspark/data-skew.md
+      - Interview Questions:
+          - pyspark/interview-questions/index.md
+          - Data Skew: pyspark/interview-questions/data-skew.md
+      - Concepts:
+          - pyspark/concepts/index.md
   - Databricks:
       - databricks/index.md
-      - Medallion Architecture: databricks/medallion-architecture.md
+      - Interview Questions:
+          - databricks/interview-questions/index.md
+      - Concepts:
+          - databricks/concepts/index.md
+          - Medallion Architecture: databricks/concepts/medallion-architecture.md
   - AWS:
       - aws/index.md
-  - Portfolio:
-      - portfolio/index.md
-      - About: /Data_Engineering_Concept/portfolio/#about
-      - Skills: /Data_Engineering_Concept/portfolio/#skills
-      - Experience: /Data_Engineering_Concept/portfolio/#experience
-      - Projects: /Data_Engineering_Concept/portfolio/#projects
-      - Certifications: /Data_Engineering_Concept/portfolio/#certifications
-      - Contact: /Data_Engineering_Concept/portfolio/#contact
+      - Interview Questions:
+          - aws/interview-questions/index.md
+      - Concepts:
+          - aws/concepts/index.md
+  - Portfolio: portfolio/index.md

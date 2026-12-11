@@ -1,8 +1,23 @@
 # SQL & Data Modeling
 
-Questions on querying, analytics SQL and warehouse modeling.
+Querying, analytics SQL and warehouse modeling.
 
-| Question | Level |
-|---|---|
-| [Window functions: ROW_NUMBER vs RANK vs DENSE_RANK](window-functions.md) | <span class="badge easy">Easy</span> |
-| [Slowly Changing Dimensions (SCD) types](scd-types.md) | <span class="badge medium">Medium</span> |
+<div class="grid cards" markdown>
+
+-   :material-comment-question-outline:{ .lg .middle } **Interview Questions**
+
+    ---
+
+    Questions with a short answer first, then the details and follow-ups.
+
+    [:octicons-arrow-right-24: Open questions](interview-questions/index.md)
+
+-   :material-lightbulb-on-outline:{ .lg .middle } **Concepts**
+
+    ---
+
+    Core ideas explained with diagrams and examples.
+
+    [:octicons-arrow-right-24: Open concepts](concepts/index.md)
+
+</div>

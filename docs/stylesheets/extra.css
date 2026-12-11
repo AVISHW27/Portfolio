@@ -201,8 +201,8 @@
 }
 [data-md-color-scheme="slate"] .topnav__menu a:hover,
 [data-md-color-scheme="slate"] .topnav__menu a.is-active { color: #5eead4; }
-.topnav__group {
-  padding: .5rem 1rem .2rem;
+.md-typeset .topnav__menu a.topnav__group, .topnav__menu a.topnav__group {
+  padding: .55rem 1rem .25rem;
   font-size: .6rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -211,18 +211,26 @@
 }
 .topnav__menu a.topnav__sub { padding-left: 1.6rem; }
 
+/* Portfolio link on the right side of the top menu */
+.topnav__item--portfolio { margin-left: auto; }
+.topnav__item--portfolio > .topnav__link {
+  opacity: 1;
+  margin: .4rem 0;
+  height: 1.6rem;
+  padding: 0 .9rem;
+  border-radius: 999px;
+  background: var(--brand-accent);
+  color: #1f2937;
+  font-weight: 700;
+}
+.topnav__item--portfolio > .topnav__link:hover { color: #1f2937; filter: brightness(1.08); }
+.topnav__item--portfolio.topnav__item--active > .topnav__link { box-shadow: none; }
+
 /* Phones and tablets: hide the top menu, the hamburger menu shows everything */
 @media screen and (max-width: 76.234375em) {
   .topnav { display: none; }
 }
 
-/* Desktop: left sidebar shows only Portfolio, topics live in the top menu */
-@media screen and (min-width: 76.25em) {
-  .md-nav--primary > .md-nav__title { display: none; }
-  .md-nav--primary > .md-nav__list > .md-nav__item:not(:has(a[href*="portfolio/"])) {
-    display: none;
-  }
-}
 
 /* Desktop: heading links land below the two-row header */
 @media screen and (min-width: 76.25em) {

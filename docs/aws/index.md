@@ -1,7 +1,23 @@
 # AWS
 
-Questions on S3, Glue, Athena, Lambda, Redshift and CI/CD for data pipelines.
+S3, Glue, Athena, Lambda, Redshift and CI/CD for data pipelines.
 
-!!! note "Coming soon"
-    Add your first AWS answer by copying `templates/answer-template.md` into this folder
-    and adding one line under **AWS** in `mkdocs.yml`.
+<div class="grid cards" markdown>
+
+-   :material-comment-question-outline:{ .lg .middle } **Interview Questions**
+
+    ---
+
+    Questions with a short answer first, then the details and follow-ups.
+
+    [:octicons-arrow-right-24: Open questions](interview-questions/index.md)
+
+-   :material-lightbulb-on-outline:{ .lg .middle } **Concepts**
+
+    ---
+
+    Core ideas explained with diagrams and examples.
+
+    [:octicons-arrow-right-24: Open concepts](concepts/index.md)
+
+</div>

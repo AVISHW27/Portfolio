@@ -44,35 +44,35 @@ After that, every `git push` to `main` updates the site.
 
 ## Add a new answer
 
-1. Copy `templates/answer-template.md` into the right folder, e.g. `docs/sql/joins.md`.
-2. Add one line in `mkdocs.yml` under `nav`, e.g. `- Joins: sql/joins.md`.
-3. Add a row in that section's `index.md` table.
+1. Copy `templates/answer-template.md` into the right folder:
+   `docs/<topic>/interview-questions/` for a question, `docs/<topic>/concepts/` for a concept
+   (e.g. `docs/sql/interview-questions/joins.md`).
+2. Add one line in `mkdocs.yml` under that topic's **Interview Questions** or **Concepts**, e.g.
+   `- Joins: sql/interview-questions/joins.md`.
+3. Add it to the list in that folder's `index.md`.
 4. `git add . && git commit -m "Add joins" && git push`
 
 ## Add a new topic to the top menu
 
 The top menu (with dropdowns) is built automatically from `nav:` in `mkdocs.yml`.
-Every section becomes a top menu item and its pages become the dropdown.
-The **Portfolio** section is the only one shown in the left sidebar.
+Every topic becomes a top menu item, its groups and pages become the dropdown, and when you
+open a topic the left sidebar shows only that topic. **Portfolio** is the button on the right.
 
-1. Create a folder, e.g. `docs/kafka/`, with an `index.md`.
-2. Add it to `nav` in `mkdocs.yml` (anywhere above `Portfolio`):
+1. Create `docs/kafka/index.md`, `docs/kafka/interview-questions/index.md` and `docs/kafka/concepts/index.md`
+   (copy them from the `sql` folder and change the text).
+2. Add it to `nav` in `mkdocs.yml`, above `Portfolio`:
    ```yaml
    - Kafka:
        - kafka/index.md
-       - Topics and Partitions: kafka/topics-partitions.md
-   ```
-3. Want a sub-group inside a dropdown? Nest one more level:
-   ```yaml
-   - SQL:
-       - sql/index.md
-       - Window Functions: sql/window-functions.md
-       - Joins:
-           - Inner vs Outer: sql/joins-inner-outer.md
-           - Anti Joins: sql/anti-joins.md
+       - Interview Questions:
+           - kafka/interview-questions/index.md
+           - Consumer Groups: kafka/interview-questions/consumer-groups.md
+       - Concepts:
+           - kafka/concepts/index.md
+           - Topics and Partitions: kafka/concepts/topics-partitions.md
    ```
 
-On phones and tablets the top menu is replaced by the normal hamburger menu, which shows everything.
+On phones and tablets the top menu is replaced by the normal hamburger menu.
 
 ## Update the portfolio
 

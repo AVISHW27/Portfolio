@@ -2,7 +2,7 @@
   Top menu with dropdowns.
   It is built automatically from `nav:` in mkdocs.yml, so you never edit this file:
   - every top-level section becomes a menu item, its pages become the dropdown
-  - the Portfolio section is skipped here, because it lives in the left sidebar
+  - a page whose address starts with "portfolio" is shown as a button on the right
 -#}
 {% macro first_url(item) -%}
   {%- if item.children -%}{{ first_url(item.children | first) }}{%- else -%}{{ item.url }}{%- endif -%}
@@ -13,9 +13,9 @@
     <ul class="topnav__list">
       {% for item in nav.items %}
         {% set url = first_url(item) %}
-        {% if not url.startswith("portfolio") %}
+        {% set is_pf = url.startswith("portfolio") %}
           {% set pages = item.children | rejectattr("is_index") | list if item.children else [] %}
-          <li class="topnav__item{% if item.active %} topnav__item--active{% endif %}{% if pages %} topnav__item--dropdown{% endif %}">
+          <li class="topnav__item{% if item.active %} topnav__item--active{% endif %}{% if pages %} topnav__item--dropdown{% endif %}{% if is_pf %} topnav__item--portfolio{% endif %}">
             <a href="{{ url | url }}" class="topnav__link">
               {{ item.title }}
               {% if pages %}
@@ -26,8 +26,8 @@
               <ul class="topnav__menu">
                 {% for child in pages %}
                   {% if child.children %}
-                    <li class="topnav__group">{{ child.title }}</li>
-                    {% for sub in child.children %}
+                    <li><a href="{{ first_url(child) | url }}" class="topnav__group">{{ child.title }}</a></li>
+                    {% for sub in child.children | rejectattr("is_index") %}
                       <li><a href="{{ first_url(sub) | url }}" class="topnav__sub{% if sub.active %} is-active{% endif %}">{{ sub.title }}</a></li>
                     {% endfor %}
                   {% else %}
@@ -37,7 +37,6 @@
               </ul>
             {% endif %}
           </li>
-        {% endif %}
       {% endfor %}
     </ul>
   </div>
