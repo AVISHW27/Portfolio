@@ -1,49 +1,153 @@
-/* ---- Brand colors: change these two lines to re-theme the whole site ---- */
+/* =====================================================================
+   SITE THEME: navy + coral.
+   Change these lines to re-theme the whole site.
+   ===================================================================== */
 :root {
-  --brand: #0f766e;        /* teal */
-  --brand-accent: #f59e0b; /* amber */
+  --brand: #161b26;          /* navy header / menu */
+  --brand-accent: #f26b4f;   /* coral */
+  --brand-accent-2: #ff9a6b; /* light coral, used in gradients */
+  --navy: #1d2330;           /* page background in dark mode */
+  --navy-card: #252c3b;      /* cards and code blocks in dark mode */
 }
 
-:root,
+/* Light mode */
 [data-md-color-scheme="default"] {
   --md-primary-fg-color: var(--brand);
-  --md-primary-fg-color--light: #14b8a6;
-  --md-primary-fg-color--dark: #115e59;
+  --md-primary-fg-color--light: #2a3243;
+  --md-primary-fg-color--dark: #0f131b;
+  --md-primary-bg-color: #ffffff;
   --md-accent-fg-color: var(--brand-accent);
+  --md-typeset-a-color: #d9502f;
+  --md-footer-bg-color: #12161f;
+  --md-footer-bg-color--dark: #0d1017;
 }
 
+/* Dark mode (default) */
 [data-md-color-scheme="slate"] {
-  --md-primary-fg-color: #115e59;
+  --md-primary-fg-color: var(--brand);
+  --md-primary-fg-color--light: #2a3243;
+  --md-primary-fg-color--dark: #0f131b;
+  --md-primary-bg-color: #ffffff;
   --md-accent-fg-color: var(--brand-accent);
-  --md-typeset-a-color: #5eead4;
+  --md-typeset-a-color: #ff8a6b;
+  --md-default-bg-color: var(--navy);
+  --md-default-bg-color--light: rgba(29, 35, 48, .7);
+  --md-code-bg-color: var(--navy-card);
+  --md-footer-bg-color: #12161f;
+  --md-footer-bg-color--dark: #0d1017;
+  --md-default-fg-color--lightest: rgba(255, 255, 255, .08);
+}
+
+/* Header */
+.md-header {
+  background: var(--brand);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06), 0 6px 18px rgba(0, 0, 0, .25);
+}
+.md-header__topic:first-child { font-weight: 700; letter-spacing: .01em; }
+.md-search__form { background: rgba(255, 255, 255, .07); border-radius: 6px; }
+.md-search__form:hover { background: rgba(255, 255, 255, .12); }
+
+/* Headings get a small coral bar, like the reference design */
+.md-typeset h1 { font-weight: 700; color: var(--md-default-fg-color); }
+.md-typeset h2 { font-weight: 700; }
+.md-typeset h2::after {
+  content: "";
+  display: block;
+  width: 2.2rem;
+  height: 3px;
+  margin-top: .35rem;
+  border-radius: 2px;
+  background: var(--brand-accent);
+}
+.md-typeset .pf h2::after, .md-typeset .hero h1::after { display: none; }
+
+/* Buttons */
+.md-typeset .md-button { border-radius: 4px; font-weight: 600; }
+.md-typeset .md-button--primary {
+  background: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: #fff;
+}
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button:hover {
+  background: #e0563a;
+  border-color: #e0563a;
+  color: #fff;
 }
 
 /* ---- Homepage hero ---- */
 .hero {
-  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  padding: 3rem 2.2rem;
   margin: 0 0 2rem;
   border-radius: 14px;
   color: #fff;
-  background: linear-gradient(135deg, #115e59 0%, #0f766e 55%, #14b8a6 100%);
+  background:
+    radial-gradient(18rem 18rem at 88% 50%, rgba(242, 107, 79, .35), transparent 70%),
+    linear-gradient(135deg, #161b26 0%, #1d2330 60%, #252c3b 100%);
+  border: 1px solid rgba(255, 255, 255, .06);
 }
-.hero h1 {
+.hero::before {                       /* big coral ring on the right */
+  content: "";
+  position: absolute;
+  right: -3rem;
+  top: 50%;
+  width: 16rem;
+  height: 16rem;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  border: 1.6rem solid rgba(242, 107, 79, .85);
+  opacity: .9;
+}
+.hero::after {                        /* code brackets */
+  content: "< />";
+  position: absolute;
+  right: 15rem;
+  bottom: 1rem;
+  font-family: var(--md-code-font-family);
+  font-size: 1.6rem;
+  color: rgba(242, 107, 79, .5);
+}
+.hero > * { position: relative; z-index: 1; }
+.md-typeset .hero h1 {
   color: #fff;
-  margin: 0 0 .4rem;
-  font-weight: 700;
+  margin: 0 0 .5rem;
+  font-weight: 800;
+  font-size: 2.2rem;
 }
+.md-typeset .hero h1 .dot, .hero-dot { color: var(--brand-accent); }
 .hero p {
-  font-size: 1.05rem;
-  margin: 0 0 1.2rem;
-  opacity: .92;
+  max-width: 32rem;
+  font-size: 1.02rem;
+  margin: 0 0 1.4rem;
+  color: #cbd5e1;
 }
-.hero .md-button {
+.md-typeset .hero .md-button {
   color: #fff;
-  border-color: #fff;
-}
-.hero .md-button--primary {
-  background: var(--brand-accent);
   border-color: var(--brand-accent);
-  color: #1f2937;
+}
+.md-typeset .hero .md-button:hover { background: rgba(242, 107, 79, .15); }
+.md-typeset .hero .md-button--primary { background: var(--brand-accent); }
+.md-typeset .hero .md-button--primary:hover { background: #e0563a; }
+@media (max-width: 700px) {
+  .hero::before { width: 9rem; height: 9rem; right: -3rem; top: 1rem; transform: none; border-width: 1rem; opacity: .35; }
+  .hero::after { display: none; }
+}
+
+/* Tech strip under the homepage hero */
+.tech-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: .6rem 1.4rem;
+  margin: -1rem 0 2rem;
+  padding: .9rem 1rem;
+  border-radius: 10px;
+  background: var(--md-code-bg-color);
+  font-weight: 600;
+  letter-spacing: .03em;
+  color: var(--md-default-fg-color--light);
 }
 
 /* ---- Cards ---- */
@@ -53,7 +157,13 @@
 }
 .md-typeset .grid.cards > ul > li:hover {
   transform: translateY(-3px);
+  border-color: var(--brand-accent);
 }
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li {
+  background: var(--navy-card);
+  border-color: rgba(255, 255, 255, .06);
+}
+.md-typeset .grid.cards .lg { color: var(--brand-accent); }
 
 /* ---- Images: rounded with a soft border ---- */
 .md-typeset img {
@@ -81,13 +191,16 @@
   border-radius: 999px;
   font-size: .68rem;
   font-weight: 600;
-  background: #ccfbf1;
-  color: #115e59;
+  background: #ffe4dc;
+  color: #b9381c;
 }
 [data-md-color-scheme="slate"] .chip {
-  background: rgba(20, 184, 166, .18);
-  color: #5eead4;
+  background: rgba(242, 107, 79, .15);
+  color: #ffb4a0;
 }
+[data-md-color-scheme="slate"] .badge.easy   { background: rgba(34, 197, 94, .15);  color: #86efac; }
+[data-md-color-scheme="slate"] .badge.medium { background: rgba(245, 158, 11, .15); color: #fcd34d; }
+[data-md-color-scheme="slate"] .badge.hard   { background: rgba(239, 68, 68, .15);  color: #fca5a5; }
 
 /* Experience timeline */
 .timeline {
@@ -118,14 +231,14 @@
   letter-spacing: .02em;
   color: var(--md-primary-fg-color);
 }
-[data-md-color-scheme="slate"] .tl-date { color: #5eead4; }
+[data-md-color-scheme="slate"] .tl-date { color: #ff8a6b; }
 .md-typeset .tl-item h3 { margin-top: .2rem; }
 
 /* =====================  TOP MENU WITH DROPDOWNS  ===================== */
 .topnav {
-  background: var(--md-primary-fg-color);
-  color: var(--md-primary-bg-color);
-  border-top: 1px solid rgba(255, 255, 255, .12);
+  background: var(--brand);
+  color: #fff;
+  border-top: 1px solid rgba(255, 255, 255, .06);
 }
 .topnav__list {
   display: flex;
@@ -200,7 +313,10 @@
   background: var(--md-code-bg-color);
 }
 [data-md-color-scheme="slate"] .topnav__menu a:hover,
-[data-md-color-scheme="slate"] .topnav__menu a.is-active { color: #5eead4; }
+[data-md-color-scheme="slate"] .topnav__menu a.is-active { color: #ff8a6b; }
+[data-md-color-scheme="slate"] .topnav__menu { background: var(--navy-card); border: 1px solid rgba(255,255,255,.06); }
+[data-md-color-scheme="slate"] .topnav__menu a:hover { background: rgba(242, 107, 79, .1); }
+.topnav__menu { border-top: 2px solid var(--brand-accent); }
 .md-typeset .topnav__menu a.topnav__group, .topnav__menu a.topnav__group {
   padding: .55rem 1rem .25rem;
   font-size: .6rem;
@@ -218,12 +334,12 @@
   margin: .4rem 0;
   height: 1.6rem;
   padding: 0 .9rem;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--brand-accent);
-  color: #1f2937;
+  color: #fff;
   font-weight: 700;
 }
-.topnav__item--portfolio > .topnav__link:hover { color: #1f2937; filter: brightness(1.08); }
+.topnav__item--portfolio > .topnav__link:hover { color: #fff; background: #e0563a; }
 .topnav__item--portfolio.topnav__item--active > .topnav__link { box-shadow: none; }
 
 /* Phones and tablets: hide the top menu, the hamburger menu shows everything */

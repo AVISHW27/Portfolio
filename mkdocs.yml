@@ -12,25 +12,23 @@ theme:
   logo: assets/logo.svg
   favicon: assets/logo.svg
   font:
-    text: Inter
+    text: Poppins
     code: JetBrains Mono
   palette:
-    # Light mode
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/weather-night
-        name: Switch to dark mode
-    # Dark mode
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
+    # Dark navy mode (default)
+    - scheme: slate
       primary: custom
       accent: custom
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
+    # Light mode
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
   features:
     - navigation.tabs          # left menu shows only the current topic
     - navigation.sections      # left menu grouped into sections

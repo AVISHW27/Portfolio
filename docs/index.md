@@ -6,13 +6,17 @@ hide:
 
 <div class="hero" markdown>
 
-# Data Engineering Concepts
+# Data Engineering Concepts<span class="hero-dot">.</span>
 
 Clear explanations and interview answers from 11 years of building data platforms on AWS, Databricks and Snowflake.
 
 [Explore concepts](sql/index.md){ .md-button .md-button--primary }
 [My portfolio](portfolio/index.md){ .md-button }
 
+</div>
+
+<div class="tech-strip">
+<span>SQL</span><span>Python</span><span>PySpark</span><span>Databricks</span><span>Snowflake</span><span>dbt</span><span>AWS</span><span>Airflow</span>
 </div>
 
 ## Topics

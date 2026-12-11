@@ -69,6 +69,15 @@
     <a href="#about" class="pf-scroll" aria-label="Scroll to About"><span></span></a>
   </section>
 
+  <!-- ================= TECH STRIP ================= -->
+  {% if m.tech_strip %}
+    <div class="pf-strip">
+      <div class="pf-wrap pf-strip__inner">
+        {% for t in m.tech_strip %}<span>{{ t }}</span>{% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
   <!-- ================= SECTION MENU ================= -->
   <nav class="pf-menu" aria-label="Portfolio sections">
     <a href="#about">About</a>

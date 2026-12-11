@@ -34,6 +34,9 @@ availability:
   show: true
   text: Open to opportunities
 
+# Grey row of technologies under the hero (leave empty [] to hide it)
+tech_strip: [Python, SQL, PySpark, Databricks, Snowflake, dbt, AWS, Airflow, Terraform]
+
 # ---------- LINKS (leave a value empty "" to hide that button) ----------
 links:
   linkedin: https://www.linkedin.com/in/ajay-vishwakarma0512/
