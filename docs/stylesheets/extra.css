@@ -1,0 +1,74 @@
+/* ---- Brand colors: change these two lines to re-theme the whole site ---- */
+:root {
+  --brand: #0f766e;        /* teal */
+  --brand-accent: #f59e0b; /* amber */
+}
+
+:root,
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: var(--brand);
+  --md-primary-fg-color--light: #14b8a6;
+  --md-primary-fg-color--dark: #115e59;
+  --md-accent-fg-color: var(--brand-accent);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #115e59;
+  --md-accent-fg-color: var(--brand-accent);
+  --md-typeset-a-color: #5eead4;
+}
+
+/* ---- Homepage hero ---- */
+.hero {
+  padding: 2.5rem 2rem;
+  margin: 0 0 2rem;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, #115e59 0%, #0f766e 55%, #14b8a6 100%);
+}
+.hero h1 {
+  color: #fff;
+  margin: 0 0 .4rem;
+  font-weight: 700;
+}
+.hero p {
+  font-size: 1.05rem;
+  margin: 0 0 1.2rem;
+  opacity: .92;
+}
+.hero .md-button {
+  color: #fff;
+  border-color: #fff;
+}
+.hero .md-button--primary {
+  background: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: #1f2937;
+}
+
+/* ---- Cards ---- */
+.md-typeset .grid.cards > ul > li {
+  border-radius: 12px;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.md-typeset .grid.cards > ul > li:hover {
+  transform: translateY(-3px);
+}
+
+/* ---- Images: rounded with a soft border ---- */
+.md-typeset img {
+  border-radius: 8px;
+}
+
+/* ---- Small "difficulty" badges: <span class="badge easy">Easy</span> ---- */
+.badge {
+  display: inline-block;
+  padding: .1rem .55rem;
+  border-radius: 999px;
+  font-size: .7rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+.badge.easy   { background: #dcfce7; color: #166534; }
+.badge.medium { background: #fef3c7; color: #92400e; }
+.badge.hard   { background: #fee2e2; color: #991b1b; }

@@ -1,0 +1,63 @@
+---
+hide:
+  - navigation
+  - toc
+---
+
+<div class="hero" markdown>
+
+# Data Engineering Concepts
+
+Clear explanations and interview answers from 11 years of building data platforms on AWS, Databricks and Snowflake.
+
+[Start with SQL](sql/index.md){ .md-button .md-button--primary }
+[About me](about.md){ .md-button }
+
+</div>
+
+## Topics
+
+<div class="grid cards" markdown>
+
+-   :material-database-search:{ .lg .middle } **SQL & Data Modeling**
+
+    ---
+
+    Window functions, joins, SCD types, star vs. snowflake schema.
+
+    [:octicons-arrow-right-24: Open SQL](sql/index.md)
+
+-   :material-fire:{ .lg .middle } **PySpark**
+
+    ---
+
+    Spark architecture, shuffles, data skew, joins and tuning.
+
+    [:octicons-arrow-right-24: Open PySpark](pyspark/index.md)
+
+-   :material-layers-triple:{ .lg .middle } **Databricks**
+
+    ---
+
+    Medallion architecture, Delta Lake, Unity Catalog, Asset Bundles.
+
+    [:octicons-arrow-right-24: Open Databricks](databricks/index.md)
+
+-   :material-aws:{ .lg .middle } **AWS**
+
+    ---
+
+    S3, Glue, Athena, Lambda, Redshift and CI/CD on ECS Fargate.
+
+    [:octicons-arrow-right-24: Open AWS](aws/index.md)
+
+</div>
+
+## How each answer is written
+
+Every answer follows the same shape, so it is quick to revise before an interview:
+
+1. **Short answer**: what I would say in the first 30 seconds
+2. **Explanation**: the details, with code or a diagram
+3. **From my projects**: where I have used it
+4. **Follow-up questions**: what the interviewer is likely to ask next
