@@ -49,15 +49,30 @@ After that, every `git push` to `main` updates the site.
 3. Add a row in that section's `index.md` table.
 4. `git add . && git commit -m "Add joins" && git push`
 
-## Add a new menu section
+## Add a new topic to the top menu
+
+The top menu (with dropdowns) is built automatically from `nav:` in `mkdocs.yml`.
+Every section becomes a top menu item and its pages become the dropdown.
+The **Portfolio** section is the only one shown in the left sidebar.
 
 1. Create a folder, e.g. `docs/kafka/`, with an `index.md`.
-2. Add it to `nav` in `mkdocs.yml`:
+2. Add it to `nav` in `mkdocs.yml` (anywhere above `Portfolio`):
    ```yaml
    - Kafka:
        - kafka/index.md
        - Topics and Partitions: kafka/topics-partitions.md
    ```
+3. Want a sub-group inside a dropdown? Nest one more level:
+   ```yaml
+   - SQL:
+       - sql/index.md
+       - Window Functions: sql/window-functions.md
+       - Joins:
+           - Inner vs Outer: sql/joins-inner-outer.md
+           - Anti Joins: sql/anti-joins.md
+   ```
+
+On phones and tablets the top menu is replaced by the normal hamburger menu, which shows everything.
 
 ## Update the portfolio
 

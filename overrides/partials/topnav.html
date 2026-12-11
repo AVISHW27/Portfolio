@@ -1,0 +1,44 @@
+{#-
+  Top menu with dropdowns.
+  It is built automatically from `nav:` in mkdocs.yml, so you never edit this file:
+  - every top-level section becomes a menu item, its pages become the dropdown
+  - the Portfolio section is skipped here, because it lives in the left sidebar
+-#}
+{% macro first_url(item) -%}
+  {%- if item.children -%}{{ first_url(item.children | first) }}{%- else -%}{{ item.url }}{%- endif -%}
+{%- endmacro %}
+
+<nav class="topnav" aria-label="Topics">
+  <div class="md-grid">
+    <ul class="topnav__list">
+      {% for item in nav.items %}
+        {% set url = first_url(item) %}
+        {% if not url.startswith("portfolio") %}
+          {% set pages = item.children | rejectattr("is_index") | list if item.children else [] %}
+          <li class="topnav__item{% if item.active %} topnav__item--active{% endif %}{% if pages %} topnav__item--dropdown{% endif %}">
+            <a href="{{ url | url }}" class="topnav__link">
+              {{ item.title }}
+              {% if pages %}
+                <span class="topnav__caret">{% include ".icons/material/chevron-down.svg" %}</span>
+              {% endif %}
+            </a>
+            {% if pages %}
+              <ul class="topnav__menu">
+                {% for child in pages %}
+                  {% if child.children %}
+                    <li class="topnav__group">{{ child.title }}</li>
+                    {% for sub in child.children %}
+                      <li><a href="{{ first_url(sub) | url }}" class="topnav__sub{% if sub.active %} is-active{% endif %}">{{ sub.title }}</a></li>
+                    {% endfor %}
+                  {% else %}
+                    <li><a href="{{ child.url | url }}"{% if child.active %} class="is-active"{% endif %}>{{ child.title }}</a></li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+</nav>
