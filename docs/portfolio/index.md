@@ -27,7 +27,7 @@ location: Leverkusen, Germany
 
 # PHOTO: upload your picture into docs/assets/ and put its file name here,
 # e.g. assets/profile.jpg  (a square photo looks best)
-photo: assets/profile.svg
+photo: assets/profile.jpg
 
 # Green badge next to the photo. Set show to false to hide it.
 availability:
