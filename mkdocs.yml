@@ -1,9 +1,9 @@
 site_name: Data Engineering Concepts
 site_description: Data engineering concepts and interview answers by Ajay Vishwakarma - SQL, PySpark, Databricks and AWS
 site_author: Ajay Vishwakarma
-site_url: https://avishw27.github.io/Data_Engineering_Concept/
-repo_url: https://github.com/AVISHW27/Data_Engineering_Concept
-repo_name: AVISHW27/Data_Engineering_Concept
+site_url: https://avishw27.github.io/Portfolio/
+repo_url: https://github.com/AVISHW27/Portfolio
+repo_name: AVISHW27/Portfolio
 edit_uri: edit/main/docs/
 
 theme:

@@ -26,19 +26,19 @@ The page reloads automatically every time you save a file.
 
 ## Publish on GitHub Pages (one-time setup)
 
-1. Create a **public** repo on GitHub named `Data_Engineering_Concept`.
+1. Create a **public** repo on GitHub named `Portfolio`.
 2. Push this folder:
    ```bash
    git init
    git add .
    git commit -m "Initial site"
    git branch -M main
-   git remote add origin https://github.com/AVISHW27/Data_Engineering_Concept.git
+   git remote add origin https://github.com/AVISHW27/Portfolio.git
    git push -u origin main
    ```
 3. On GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 4. Open the **Actions** tab and wait for the green tick. The site will be live at
-   `https://avishw27.github.io/Data_Engineering_Concept/`.
+   `https://avishw27.github.io/Portfolio/`.
 
 After that, every `git push` to `main` updates the site.
 

@@ -129,7 +129,7 @@ projects:
     icon: material/book-open-page-variant
     description: Interview answers and notes built with MkDocs Material, deployed to GitHub Pages on every push through GitHub Actions.
     tags: [MkDocs, GitHub Actions, GitHub Pages]
-    link: https://github.com/AVISHW27/Data_Engineering_Concept
+    link: https://github.com/AVISHW27/Portfolio
 
   - title: CTMS legacy modernisation
     type: professional
