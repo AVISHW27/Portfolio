@@ -109,4 +109,8 @@ nav:
       - Medallion Architecture: databricks/medallion-architecture.md
   - AWS:
       - aws/index.md
-  - About: about.md
+  - Portfolio:
+      - portfolio/index.md
+      - Experience: portfolio/experience.md
+      - Projects: portfolio/projects.md
+      - Certifications & Education: portfolio/certifications.md

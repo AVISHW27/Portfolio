@@ -3,6 +3,16 @@
 Interview answers and notes, built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/)
 and published on GitHub Pages.
 
+## Easiest way to update: directly on GitHub (no setup)
+
+1. Open the page on the live site and click the **pencil icon** at the top right of the page.
+   It opens that file on GitHub in edit mode.
+2. Change the text and click **Commit changes**.
+3. Wait about 1 minute. GitHub Actions rebuilds the site automatically.
+
+To add a **new** file on GitHub: open the folder (e.g. `docs/sql/`) → **Add file → Create new file**,
+paste the content of `templates/answer-template.md`, then add one line for it in `mkdocs.yml`.
+
 ## Run locally
 
 ```bash
@@ -48,6 +58,18 @@ After that, every `git push` to `main` updates the site.
        - kafka/index.md
        - Topics and Partitions: kafka/topics-partitions.md
    ```
+
+## Update the portfolio
+
+All portfolio pages are in `docs/portfolio/`. Each file has a comment at the top that explains what to copy.
+
+| I want to... | Edit this file | What to do |
+|---|---|---|
+| Change my photo | `docs/assets/` + `docs/portfolio/index.md` | Upload `profile.jpg` to `docs/assets/`, then change `profile.svg` to `profile.jpg` |
+| Change intro, skills or numbers | `docs/portfolio/index.md` | Edit the text; copy a `<span class="chip">...</span>` for a new skill |
+| Add a new job | `docs/portfolio/experience.md` | Copy one `<div class="tl-item" markdown>` ... `</div>` block to the top |
+| Add a project | `docs/portfolio/projects.md` | Copy one card (from `-   :material-...` to its link), keep the 4-space indentation |
+| Add a certification | `docs/portfolio/certifications.md` | Copy one card and change it |
 
 ## Customise the look
 
