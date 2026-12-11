@@ -84,6 +84,7 @@
     <a href="#skills">Skills</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
+    <a href="#notes">Notes</a>
     <a href="#certifications">Certifications</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -180,8 +181,31 @@
     </div>
   </section>
 
+  <!-- ================= NOTES (knowledge base) ================= -->
+  {% if m.notes %}
+  <section class="pf-section" id="notes">
+    <div class="pf-wrap">
+      <p class="pf-eyebrow">Knowledge base</p>
+      <h2 class="pf-h2">Data engineering notes</h2>
+      <p class="pf-lead pf-reveal">Interview answers and concepts I keep for revision, written in plain words with hand-drawn diagrams.</p>
+      <div class="pf-notes">
+        {% for n in m.notes %}
+          <a class="pf-card pf-note pf-reveal" href="{{ n.link | url }}">
+            <span class="pf-project__icon">{{ icon(n.icon or "material/notebook-outline") }}</span>
+            <span class="pf-note__text">
+              <span class="pf-h3">{{ n.title }}</span>
+              <span class="pf-note__desc">{{ n.description }}</span>
+            </span>
+            <span class="pf-note__arrow">{{ icon("material/arrow-right") }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
   <!-- ================= CERTIFICATIONS & EDUCATION ================= -->
-  <section class="pf-section" id="certifications">
+  <section class="pf-section pf-section--alt" id="certifications">
     <div class="pf-wrap">
       <p class="pf-eyebrow">Certifications & Education</p>
       <h2 class="pf-h2">Always learning</h2>
@@ -212,7 +236,7 @@
   </section>
 
   <!-- ================= CONTACT ================= -->
-  <section class="pf-section pf-section--alt" id="contact">
+  <section class="pf-section" id="contact">
     <div class="pf-wrap">
       <div class="pf-contact pf-reveal">
         <p class="pf-eyebrow">Contact</p>

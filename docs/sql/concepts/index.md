@@ -1,3 +1,4 @@
-# SQL & Data Modeling: Concepts
+# SQL: Concepts
 
-- [Logical order of query execution](query-execution-order.md)
+- [Query Execution Order](query-execution-order.md)
+- [Indexes and Partitioning](indexes-and-partitioning.md)

@@ -1,6 +1,6 @@
 # Databricks
 
-Lakehouse design, Delta Lake, Unity Catalog and Asset Bundles.
+Lakehouse, Delta Lake, CDC, governance and deployment.
 
 <div class="grid cards" markdown>
 
@@ -8,7 +8,7 @@ Lakehouse design, Delta Lake, Unity Catalog and Asset Bundles.
 
     ---
 
-    Questions with a short answer first, then the details and follow-ups.
+    3 pages: a short answer first, then details, diagrams and follow-ups.
 
     [:octicons-arrow-right-24: Open questions](interview-questions/index.md)
 
@@ -16,7 +16,7 @@ Lakehouse design, Delta Lake, Unity Catalog and Asset Bundles.
 
     ---
 
-    Core ideas explained with diagrams and examples.
+    5 pages: core ideas explained simply, with hand-drawn diagrams.
 
     [:octicons-arrow-right-24: Open concepts](concepts/index.md)
 

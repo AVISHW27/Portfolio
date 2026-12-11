@@ -1,6 +1,6 @@
-# PySpark
+# Spark & PySpark
 
-Spark internals, performance tuning and PySpark coding.
+Spark internals, performance tuning and streaming.
 
 <div class="grid cards" markdown>
 
@@ -8,7 +8,7 @@ Spark internals, performance tuning and PySpark coding.
 
     ---
 
-    Questions with a short answer first, then the details and follow-ups.
+    2 pages: a short answer first, then details, diagrams and follow-ups.
 
     [:octicons-arrow-right-24: Open questions](interview-questions/index.md)
 
@@ -16,7 +16,7 @@ Spark internals, performance tuning and PySpark coding.
 
     ---
 
-    Core ideas explained with diagrams and examples.
+    3 pages: core ideas explained simply, with hand-drawn diagrams.
 
     [:octicons-arrow-right-24: Open concepts](concepts/index.md)
 

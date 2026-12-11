@@ -1,3 +1,6 @@
+/* Hand-written font for diagrams (Excalidraw style). Must stay the first line. */
+@import url("https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap");
+
 /* =====================================================================
    SITE THEME: navy + coral.
    Change these lines to re-theme the whole site.
@@ -254,8 +257,8 @@
   align-items: center;
   gap: .15rem;
   height: 2.4rem;
-  padding: 0 .8rem;
-  font-size: .72rem;
+  padding: 0 .55rem;
+  font-size: .7rem;
   font-weight: 500;
   color: inherit;
   opacity: .8;
@@ -351,4 +354,25 @@
 /* Desktop: heading links land below the two-row header */
 @media screen and (min-width: 76.25em) {
   .md-typeset [id] { scroll-margin-top: 5.6rem; }
+}
+
+/* =====================  DIAGRAMS (hand-drawn, Excalidraw style)  ===================== */
+:root {
+  --md-mermaid-font-family: "Kalam", "Comic Sans MS", cursive;
+}
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-mermaid-node-bg-color: #ffe4dc;
+  --md-mermaid-node-fg-color: #f26b4f;
+  --md-mermaid-edge-color: #94a3b8;
+  --md-mermaid-label-fg-color: #1d2330;
+  --md-mermaid-label-bg-color: #2a3243;
+}
+.md-typeset .mermaid {
+  margin: 1.2rem 0;
+  padding: 1rem .5rem;
+  border-radius: 12px;
+  border: 1px dashed var(--md-default-fg-color--lightest);
+  background: var(--md-code-bg-color);
+  text-align: center;
 }

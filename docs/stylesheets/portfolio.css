@@ -399,6 +399,16 @@
 .md-typeset .pf-project__link:hover { color: #ffb4a0; }
 .pf-project__link svg { width: .95rem; height: .95rem; }
 
+/* Notes (knowledge base cards) */
+.pf-notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .8rem; }
+.md-typeset a.pf-note { display: flex; align-items: center; gap: .9rem; color: inherit; }
+.md-typeset a.pf-note:hover { transform: translateY(-3px); color: inherit; }
+.pf-note__text { display: flex; flex-direction: column; flex: 1; }
+.pf-note__desc { font-size: .7rem; color: var(--pf-muted); line-height: 1.4; margin-top: .15rem; }
+.pf-note__arrow { color: var(--pf-accent); transition: transform .15s; }
+.pf-note__arrow svg { width: 1rem; height: 1rem; }
+.pf-note:hover .pf-note__arrow { transform: translateX(4px); }
+
 /* Certifications */
 .pf-certs { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
 .pf-cert { display: flex; gap: .9rem; align-items: center; }
@@ -442,3 +452,6 @@
   .pf-menu { border-radius: 16px; }
   .pf-float--3, .pf-float--4 { display: none; }
 }
+
+/* Homepage has its own section menu, so hide Material's "Back to top" button there */
+body:has(.pf) .md-top { display: none; }

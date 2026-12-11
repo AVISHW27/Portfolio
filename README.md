@@ -42,25 +42,58 @@ The page reloads automatically every time you save a file.
 
 After that, every `git push` to `main` updates the site.
 
+## Site structure
+
+```text
+docs/
+├── index.md                     ← homepage = portfolio (edit the YAML at the top)
+├── sql/                         ← one folder per menu topic
+│   ├── index.md                 ← topic overview page
+│   ├── interview-questions/     ← Q&A pages
+│   │   ├── index.md             ← list of question pages
+│   │   └── joins.md ...
+│   └── concepts/                ← explanation pages
+│       ├── index.md
+│       └── query-execution-order.md ...
+├── python/  pyspark/  databricks/  data-modeling/  dbt/
+├── airflow/  cloud/  system-design/  fundamentals/
+└── assets/                      ← photo, logo, images, CV
+```
+
 ## Add a new answer
 
 1. Copy `templates/answer-template.md` into the right folder:
    `docs/<topic>/interview-questions/` for a question, `docs/<topic>/concepts/` for a concept
-   (e.g. `docs/sql/interview-questions/joins.md`).
+   (e.g. `docs/sql/interview-questions/pivoting.md`).
 2. Add one line in `mkdocs.yml` under that topic's **Interview Questions** or **Concepts**, e.g.
-   `- Joins: sql/interview-questions/joins.md`.
+   `- Pivoting: sql/interview-questions/pivoting.md`.
 3. Add it to the list in that folder's `index.md`.
-4. `git add . && git commit -m "Add joins" && git push`
+
+## Add a diagram (hand-drawn, Excalidraw style)
+
+Write a normal Mermaid block in any page. The hook in `hooks/handdrawn_diagrams.py` makes it
+hand-drawn automatically, in the site's coral colours, with a handwritten font:
+
+````markdown
+```mermaid
+flowchart LR
+    A[Source] --> B[Bronze] --> C[Silver] --> D[Gold]
+```
+````
+
+Useful shapes: `A[box]`, `B[(database)]`, `C{decision}`, `D([rounded])`, arrows with text `A -->|CDC| B`,
+line breaks `A["line 1<br/>line 2"]`, groups `subgraph Name ... end`, and `mindmap` diagrams.
+Try a diagram live at https://mermaid.live before pasting it.
 
 ## Add a new topic to the top menu
 
 The top menu (with dropdowns) is built automatically from `nav:` in `mkdocs.yml`.
 Every topic becomes a top menu item, its groups and pages become the dropdown, and when you
-open a topic the left sidebar shows only that topic. **Portfolio** is the button on the right.
+open a topic the left sidebar shows only that topic.
 
 1. Create `docs/kafka/index.md`, `docs/kafka/interview-questions/index.md` and `docs/kafka/concepts/index.md`
    (copy them from the `sql` folder and change the text).
-2. Add it to `nav` in `mkdocs.yml`, above `Portfolio`:
+2. Add it to `nav` in `mkdocs.yml`:
    ```yaml
    - Kafka:
        - kafka/index.md
@@ -71,15 +104,17 @@ open a topic the left sidebar shows only that topic. **Portfolio** is the button
            - kafka/concepts/index.md
            - Topics and Partitions: kafka/concepts/topics-partitions.md
    ```
+3. Add a card for it under `notes:` in `docs/index.md` so it shows on the homepage.
 
-On phones and tablets the top menu is replaced by the normal hamburger menu.
+The menu has room for about 11 items on a laptop screen. On phones and tablets it is replaced by
+the normal hamburger menu.
 
 ## Update the portfolio
 
-The whole portfolio page is built from **one file**: `docs/portfolio/index.md`.
+The homepage (your portfolio) is built from **one file**: `docs/index.md`.
 Everything is in the block at the top of that file (between the two `---` lines), with comments.
 
-| I want to... | What to change in `docs/portfolio/index.md` |
+| I want to... | What to change in `docs/index.md` |
 |---|---|
 | Change my photo | Upload the photo to `docs/assets/` (GitHub: open the folder → **Add file → Upload files**), then set `photo: assets/your-photo.jpg` |
 | Change name, tagline, intro | `name_first`, `name_last`, `tagline`, `intro` |
@@ -90,6 +125,7 @@ Everything is in the block at the top of that file (between the two `---` lines)
 | Add a skill | add the word inside the `items: [ ... ]` list of the right group |
 | Add a job | copy one `- role:` block under `experience` and paste it at the top |
 | Add a project | copy one `- title:` block under `projects` (`type: personal` or `professional`) |
+| Add or change a Notes card | copy one `- title:` block under `notes` (`link` = the topic folder, e.g. `kafka/`) |
 | Add a certification | copy one `- name:` block under `certifications`; change `status` to `Certified` when done |
 
 YAML rules: use spaces (not tabs), keep the indentation, and put text in quotes if it contains a colon `:`.

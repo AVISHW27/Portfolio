@@ -83,6 +83,9 @@ markdown_extensions:
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
 
+hooks:
+  - hooks/handdrawn_diagrams.py
+
 plugins:
   - search
   - tags
@@ -98,36 +101,129 @@ extra:
 
 copyright: Copyright &copy; 2026 Ajay Vishwakarma
 
-# Left-hand menu. Add a new answer = add one line under its section.
+# Top menu (dropdowns) and left sidebar are built from this list.
+# Add a new answer = add one line under its section.
 nav:
   - Home: index.md
   - SQL:
       - sql/index.md
       - Interview Questions:
           - sql/interview-questions/index.md
+          - WHERE, HAVING and GROUP BY: sql/interview-questions/filtering-and-grouping.md
+          - NULL Traps: sql/interview-questions/null-traps.md
+          - Joins and Their Traps: sql/interview-questions/joins.md
+          - UNION, EXISTS, DISTINCT: sql/interview-questions/union-exists-distinct.md
+          - CTEs and Subqueries: sql/interview-questions/cte-and-subquery.md
           - Window Functions: sql/interview-questions/window-functions.md
-          - SCD Types: sql/interview-questions/scd-types.md
+          - Duplicates: sql/interview-questions/duplicates.md
+          - Classic Problems: sql/interview-questions/classic-problems.md
+          - Query Performance: sql/interview-questions/query-performance.md
       - Concepts:
           - sql/concepts/index.md
           - Query Execution Order: sql/concepts/query-execution-order.md
-  - PySpark:
+          - Indexes and Partitioning: sql/concepts/indexes-and-partitioning.md
+  - Python:
+      - python/index.md
+      - Interview Questions:
+          - python/interview-questions/index.md
+          - Data Types and Mutability: python/interview-questions/data-types-and-mutability.md
+      - Concepts:
+          - python/concepts/index.md
+          - Python for Data Engineering: python/concepts/python-for-de.md
+  - Spark:
       - pyspark/index.md
       - Interview Questions:
           - pyspark/interview-questions/index.md
-          - Data Skew: pyspark/interview-questions/data-skew.md
+          - Data Skew and Shuffles: pyspark/interview-questions/data-skew.md
+          - Slow Spark Jobs: pyspark/interview-questions/slow-spark-jobs.md
       - Concepts:
           - pyspark/concepts/index.md
+          - Spark and Other Engines: pyspark/concepts/spark-and-engines.md
+          - Structured Streaming: pyspark/concepts/structured-streaming.md
+          - Pipeline Types: pyspark/concepts/pipeline-types.md
   - Databricks:
       - databricks/index.md
       - Interview Questions:
           - databricks/interview-questions/index.md
+          - CDC in Databricks: databricks/interview-questions/cdc-in-databricks.md
+          - MERGE and Delta Tables: databricks/interview-questions/merge-and-delta.md
+          - PII and Security: databricks/interview-questions/pii-and-security.md
       - Concepts:
           - databricks/concepts/index.md
           - Medallion Architecture: databricks/concepts/medallion-architecture.md
-  - AWS:
-      - aws/index.md
+          - Auto Loader: databricks/concepts/auto-loader.md
+          - Lakeflow Declarative Pipelines: databricks/concepts/lakeflow-declarative-pipelines.md
+          - Asset Bundles: databricks/concepts/asset-bundles.md
+          - Secret Scopes: databricks/concepts/secrets.md
+  - Data Modeling:
+      - data-modeling/index.md
       - Interview Questions:
-          - aws/interview-questions/index.md
+          - data-modeling/interview-questions/index.md
+          - Fact Table Grain: data-modeling/interview-questions/fact-table-grain.md
+          - Implement SCD Type 2: data-modeling/interview-questions/scd-type-2.md
+          - Star vs Snowflake vs OBT: data-modeling/interview-questions/star-snowflake-obt.md
+          - Late-Arriving Dimension: data-modeling/interview-questions/late-arriving-dimension.md
       - Concepts:
-          - aws/concepts/index.md
-  - Portfolio: portfolio/index.md
+          - data-modeling/concepts/index.md
+          - Fact and Dimension: data-modeling/concepts/fact-and-dimension.md
+          - SCD Types: data-modeling/concepts/scd-types.md
+          - Modeling Approaches: data-modeling/concepts/modeling-approaches.md
+  - dbt:
+      - dbt/index.md
+      - Interview Questions:
+          - dbt/interview-questions/index.md
+          - dbt Questions: dbt/interview-questions/dbt-questions.md
+      - Concepts:
+          - dbt/concepts/index.md
+          - Project Setup: dbt/concepts/project-setup.md
+          - Commands and Seeds: dbt/concepts/commands-and-seeds.md
+  - Airflow:
+      - airflow/index.md
+      - Interview Questions:
+          - airflow/interview-questions/index.md
+          - Basics: airflow/interview-questions/basics.md
+          - Intermediate: airflow/interview-questions/intermediate.md
+          - Scenarios: airflow/interview-questions/scenarios.md
+          - System Design: airflow/interview-questions/system-design.md
+      - Concepts:
+          - airflow/concepts/index.md
+          - Orchestration: airflow/concepts/orchestration.md
+  - Cloud:
+      - cloud/index.md
+      - Interview Questions:
+          - cloud/interview-questions/index.md
+          - AWS Lakehouse Scenarios: cloud/interview-questions/aws-lakehouse-scenarios.md
+          - Snowflake and Platform Choice: cloud/interview-questions/snowflake-and-platform-choice.md
+      - Concepts:
+          - cloud/concepts/index.md
+          - Serving vs Analytics: cloud/concepts/serving-vs-analytics.md
+          - Snowflake Internals: cloud/concepts/snowflake-internals.md
+          - Snowflake vs Databricks: cloud/concepts/platform-comparison.md
+          - Lake vs Warehouse: cloud/concepts/lake-vs-warehouse.md
+  - System Design:
+      - system-design/index.md
+      - Interview Questions:
+          - system-design/interview-questions/index.md
+          - Production Incidents: system-design/interview-questions/production-incidents.md
+          - Delivery and Migration: system-design/interview-questions/delivery-and-migration.md
+          - Choosing Tools: system-design/interview-questions/tool-selection.md
+          - Clickstream Platform: system-design/interview-questions/clickstream-design.md
+          - CTMS Case Study: system-design/interview-questions/ctms-case-study.md
+          - Metadata-Driven Framework: system-design/interview-questions/metadata-driven-framework.md
+          - Scalability and Bottlenecks: system-design/interview-questions/scalability-and-bottlenecks.md
+      - Concepts:
+          - system-design/concepts/index.md
+          - Answer Framework: system-design/concepts/answer-framework.md
+          - Real-Time and State: system-design/concepts/real-time-and-state.md
+  - Concepts:
+      - fundamentals/index.md
+      - Interview Questions:
+          - fundamentals/interview-questions/index.md
+          - Incremental Loads and CDC: fundamentals/interview-questions/incremental-loads.md
+          - Data Quality and Governance: fundamentals/interview-questions/data-quality-and-governance.md
+      - Concepts:
+          - fundamentals/concepts/index.md
+          - Concepts Map: fundamentals/concepts/concepts-map.md
+          - Incremental Load and CDC Map: fundamentals/concepts/incremental-and-cdc.md
+          - Distributed Systems: fundamentals/concepts/distributed-systems.md
+          - Revision Cheat Sheet: fundamentals/concepts/cheat-sheet.md

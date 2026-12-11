@@ -1,5 +1,6 @@
-# PySpark: Interview Questions
+# Spark & PySpark: Interview Questions
 
-| Question | Level |
+| Topic | Level |
 |---|---|
-| [What is data skew and how do you fix it?](data-skew.md) | <span class="badge hard">Hard</span> |
+| [Data Skew and Shuffles](data-skew.md) | <span class="badge hard">Hard</span> |
+| [Slow Spark Jobs](slow-spark-jobs.md) | <span class="badge hard">Hard</span> |
