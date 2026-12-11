@@ -376,3 +376,29 @@
   background: var(--md-code-bg-color);
   text-align: center;
 }
+
+/* Header: LinkedIn / GitHub / Medium buttons (replace the repository widget) */
+.header-social {
+  display: flex;
+  gap: .45rem;
+  margin-left: .8rem;
+}
+.md-header .header-social__link {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .18);
+  color: #e5e7eb;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.header-social__link svg { width: .85rem; height: .85rem; fill: currentcolor; }
+.md-header .header-social__link:hover {
+  background: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: #fff;
+}
+@media screen and (max-width: 44.984375em) {
+  .header-social { display: none; }
+}

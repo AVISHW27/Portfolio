@@ -85,6 +85,10 @@ Useful shapes: `A[box]`, `B[(database)]`, `C{decision}`, `D([rounded])`, arrows 
 line breaks `A["line 1<br/>line 2"]`, groups `subgraph Name ... end`, and `mindmap` diagrams.
 Try a diagram live at https://mermaid.live before pasting it.
 
+The boxes get a solid background because the site loads its own Mermaid copy,
+`docs/javascripts/vendor/mermaid.min.js` (version 11.17.2 with one change: hand-drawn fill is
+solid instead of hatched). `hooks/local_mermaid.py` adds it only to pages that have diagrams.
+
 ## Add a new topic to the top menu
 
 The top menu (with dropdowns) is built automatically from `nav:` in `mkdocs.yml`.

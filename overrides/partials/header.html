@@ -1,6 +1,7 @@
 {#-
   Copied from Material for MkDocs 9.7 partials/header.html.
-  Only change: the top menu (partials/topnav.html) is included at the end.
+  Changes: social buttons replace the repository widget, and the top menu
+  (partials/topnav.html) is included at the end.
 -#}
 {% set class = "md-header" %}
 {% if "navigation.tabs.sticky" in features %}
@@ -56,9 +57,15 @@
         {% include "partials/search.html" %}
       {% endif %}
     {% endif %}
-    {% if config.repo_url %}
-      <div class="md-header__source">
-        {% include "partials/source.html" %}
+    {#- Custom: social buttons instead of the repository widget.
+        The links come from extra.social in mkdocs.yml. -#}
+    {% if config.extra.social %}
+      <div class="header-social">
+        {% for s in config.extra.social %}
+          <a href="{{ s.link }}" target="_blank" rel="noopener" class="header-social__link" title="{{ s.name }}" aria-label="{{ s.name }}">
+            {% include ".icons/" ~ s.icon ~ ".svg" %}
+          </a>
+        {% endfor %}
       </div>
     {% endif %}
   </nav>

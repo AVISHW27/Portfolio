@@ -36,7 +36,6 @@ theme:
     - navigation.expand        # sub-menus expanded by default
     - navigation.top           # "back to top" button
     - navigation.footer        # previous / next links at the bottom
-    - navigation.instant
     - toc.follow               # right-side "On this page" follows scroll
     - search.suggest
     - search.highlight
@@ -86,6 +85,7 @@ markdown_extensions:
 hooks:
   - hooks/handdrawn_diagrams.py
   - hooks/cache_bust.py
+  - hooks/local_mermaid.py
 
 plugins:
   - search
@@ -93,12 +93,15 @@ plugins:
 
 extra:
   social:
-    - icon: fontawesome/brands/linkedin
+    - icon: fontawesome/brands/linkedin-in
       link: https://www.linkedin.com/in/ajay-vishwakarma0512/
+      name: LinkedIn
     - icon: fontawesome/brands/github
       link: https://github.com/AVISHW27
+      name: GitHub
     - icon: fontawesome/brands/medium
       link: https://medium.com/@ajay.v0512
+      name: Medium
 
 copyright: Copyright &copy; 2026 Ajay Vishwakarma
 
