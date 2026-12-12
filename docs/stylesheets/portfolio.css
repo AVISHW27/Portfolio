@@ -516,3 +516,10 @@
 
 /* Homepage has its own section menu, so hide Material's "Back to top" button there */
 body:has(.pf) .md-top { display: none; }
+
+/* Location under each role */
+.md-typeset .pf-role__location {
+  display: flex; align-items: center; gap: .25rem;
+  margin: .15rem 0 0; font-size: .68rem; color: var(--pf-muted);
+}
+.pf-role__location svg { width: .85rem; height: .85rem; fill: currentcolor; }

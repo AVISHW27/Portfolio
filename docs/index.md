@@ -48,7 +48,7 @@ links:
 about: >-
   For more than 11 years I have worked across the whole data journey, from keeping
   mission-critical ETL running for a US pharmacy chain to leading cloud data platform
-  delivery at Accenture. Much of my career is in life sciences: over five years on
+  delivery at Accenture. Much of my career is in life sciences: five years on
   Bayer R&D's clinical trial (CTMS) data warehouse in a GxP-validated environment,
   as ETL developer, ETL lead and primary client contact. Today I build pipelines,
   lakehouses, CI/CD and governance on AWS, Azure and Databricks. I care about data
@@ -59,7 +59,7 @@ stats:
     suffix: "+"
     label: Years in data engineering
   - number: 5
-    suffix: "+"
+    suffix: ""
     label: Years on GxP clinical trial data
   - number: 5
     suffix: ""
@@ -84,7 +84,7 @@ skills:
     items: [Clinical trials (CTMS), GxP validation, Data governance, DataOps, Agile / Scrum]
 
 # ---------- EXPERIENCE ----------
-# Newest company first. Each company has one or more roles.
+# Newest company first. Each company has one or more roles (location per role is optional).
 # To add a job: copy one "- company:" block and paste it at the top.
 # "projects" inside a role is optional (client engagements, big deliveries).
 experience:
@@ -94,6 +94,7 @@ experience:
     roles:
       - title: Lead Data Engineer
         period: Jan 2023 – Present
+        location: Düsseldorf, Germany
         summary: Cloud data platforms and DataOps for life sciences, healthcare, automotive and energy clients.
         points:
           - Design, build and run production data pipelines and source integrations on AWS and Azure (Data Factory, Databricks, Blob Storage) with Python and PySpark, for batch and streaming.
@@ -118,11 +119,12 @@ experience:
         tags: [AWS, Azure, Databricks, Snowflake, Terraform, CI/CD]
 
   - company: Tata Consultancy Services
-    location: Noida, India
-    period: Feb 2015 – Jan 2023 · 8 years
+    location: Noida, India · Leverkusen, Germany
+    period: Feb 2015 – Oct 2022 · 7 yrs 9 mos
     roles:
       - title: IT Analyst · Data & ETL Lead
-        period: Oct 2020 – Jan 2023
+        period: Oct 2020 – Oct 2022
+        location: Leverkusen, Germany
         summary: Clinical Trial Management System (CTMS) data warehouse for Bayer R&D, in a GxP-governed environment.
         points:
           - Managed and optimised the end-to-end CTMS data warehouse with Talend, Oracle and PostgreSQL, plus Python, Airflow and Lambda jobs.
@@ -134,6 +136,7 @@ experience:
 
       - title: IT Analyst · ETL Developer (Life Sciences)
         period: Oct 2017 – Sep 2020
+        location: Noida, India
         summary: ETL and integration for a German multinational pharmaceutical and life sciences company.
         points:
           - Built Talend (v6.4 and 7.2) ETL for data migration and integration from Oracle, flat files, XML/CSV files and REST APIs.
@@ -145,6 +148,7 @@ experience:
 
       - title: Assistant Software Engineer · ETL Support
         period: Feb 2015 – Sep 2017
+        location: Noida, India
         summary: Retail, for the second-largest pharmacy chain in the United States.
         points:
           - Maintained, monitored and enhanced mission-critical Ab Initio ETL jobs on high-volume transactional data.

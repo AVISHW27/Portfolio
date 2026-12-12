@@ -145,6 +145,7 @@
                     <span class="pf-role__title">{{ r.title }}</span>
                     <span class="pf-role__period">{{ r.period }}</span>
                   </div>
+                  {% if r.location %}<p class="pf-role__location">{{ icon("material/map-marker-outline") }} {{ r.location }}</p>{% endif %}
                   {% if r.summary %}<p class="pf-job__summary">{{ r.summary }}</p>{% endif %}
                   {% if r.points %}
                     <ul class="pf-list">{% for pt in r.points %}<li>{{ pt }}</li>{% endfor %}</ul>
