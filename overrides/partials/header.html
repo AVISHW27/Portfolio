@@ -1,7 +1,6 @@
 {#-
   Copied from Material for MkDocs 9.7 partials/header.html.
-  Changes: social buttons replace the repository widget, and the top menu
-  (partials/topnav.html) is included at the end.
+  Change: LinkedIn / GitHub / Medium buttons replace the repository widget.
 -#}
 {% set class = "md-header" %}
 {% if "navigation.tabs.sticky" in features %}
@@ -69,6 +68,4 @@
       </div>
     {% endif %}
   </nav>
-  {#- Custom: top menu with dropdowns, inside the header so it stays sticky -#}
-  {% include "partials/topnav.html" %}
 </header>

@@ -44,7 +44,7 @@
         <div class="pf-social pf-reveal">
           {% if links.github %}<a href="{{ links.github }}" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">{{ icon("fontawesome/brands/github") }}</a>{% endif %}
           {% if links.linkedin %}<a href="{{ links.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">{{ icon("fontawesome/brands/linkedin-in") }}</a>{% endif %}
-          {% if links.medium %}<a href="{{ links.medium }}" target="_blank" rel="noopener" aria-label="Medium" title="Medium">{{ icon("fontawesome/brands/medium") }}</a>{% endif %}
+          {% if links.medium %}<a href="{{ links.medium }}" target="_blank" rel="noopener" aria-label="Medium" title="Medium">{{ icon("custom/medium") }}</a>{% endif %}
           {% if links.email %}<a href="mailto:{{ links.email }}" aria-label="Email" title="Email">{{ icon("material/email-outline") }}</a>{% endif %}
         </div>
       </div>
@@ -84,7 +84,7 @@
     <a href="#skills">Skills</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
-    <a href="#notes">Notes</a>
+    <a href="#writing">Writing</a>
     <a href="#certifications">Certifications</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -134,17 +134,37 @@
             <div class="pf-card">
               <div class="pf-job__head">
                 <div>
-                  <h3 class="pf-h3">{{ e.role }}</h3>
-                  <p class="pf-job__company">{{ icon("material/briefcase-outline") }} {{ e.company }}</p>
+                  <h3 class="pf-h3 pf-company">{{ e.company }}</h3>
+                  {% if e.location %}<p class="pf-job__company">{{ icon("material/map-marker-outline") }} {{ e.location }}</p>{% endif %}
                 </div>
                 <span class="pf-job__period">{{ e.period }}</span>
               </div>
-              {% if e.summary %}<p class="pf-job__summary">{{ e.summary }}</p>{% endif %}
-              {% if e.points %}
-                <ul class="pf-list">{% for pt in e.points %}<li>{{ pt }}</li>{% endfor %}</ul>
-              {% endif %}
-              {% if e.award %}<p class="pf-award">🏆 {{ e.award }}</p>{% endif %}
-              {% if e.tags %}<div class="pf-tags">{% for t in e.tags %}<span class="pf-tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+              {% for r in e.roles or [] %}
+                <div class="pf-role">
+                  <div class="pf-role__head">
+                    <span class="pf-role__title">{{ r.title }}</span>
+                    <span class="pf-role__period">{{ r.period }}</span>
+                  </div>
+                  {% if r.summary %}<p class="pf-job__summary">{{ r.summary }}</p>{% endif %}
+                  {% if r.points %}
+                    <ul class="pf-list">{% for pt in r.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+                  {% endif %}
+                  {% if r.projects %}
+                    <p class="pf-eng__label">Client engagements</p>
+                    <div class="pf-engs">
+                      {% for p in r.projects %}
+                        <div class="pf-eng">
+                          <span class="pf-eng__name">{{ p.name }}</span>
+                          <span class="pf-eng__text">{{ p.detail }}</span>
+                          {% if p.tags %}<div class="pf-tags">{% for t in p.tags %}<span class="pf-tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+                        </div>
+                      {% endfor %}
+                    </div>
+                  {% endif %}
+                  {% if r.award %}<p class="pf-award">🏆 {{ r.award }}</p>{% endif %}
+                  {% if r.tags %}<div class="pf-tags">{% for t in r.tags %}<span class="pf-tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+                </div>
+              {% endfor %}
             </div>
           </div>
         {% endfor %}
@@ -181,24 +201,21 @@
     </div>
   </section>
 
-  <!-- ================= NOTES (knowledge base) ================= -->
-  {% if m.notes %}
-  <section class="pf-section" id="notes">
+  <!-- ================= WRITING (Medium) ================= -->
+  {% if m.writing %}
+  <section class="pf-section" id="writing">
     <div class="pf-wrap">
-      <p class="pf-eyebrow">Knowledge base</p>
-      <h2 class="pf-h2">Data engineering notes</h2>
-      <p class="pf-lead pf-reveal">Interview answers and concepts I keep for revision, written in plain words with hand-drawn diagrams.</p>
-      <div class="pf-notes">
-        {% for n in m.notes %}
-          <a class="pf-card pf-note pf-reveal" href="{{ n.link | url }}">
-            <span class="pf-project__icon">{{ icon(n.icon or "material/notebook-outline") }}</span>
-            <span class="pf-note__text">
-              <span class="pf-h3">{{ n.title }}</span>
-              <span class="pf-note__desc">{{ n.description }}</span>
-            </span>
-            <span class="pf-note__arrow">{{ icon("material/arrow-right") }}</span>
-          </a>
-        {% endfor %}
+      <div class="pf-writing pf-reveal">
+        <span class="pf-writing__icon">{{ icon("custom/medium") }}</span>
+        <div class="pf-writing__body">
+          <p class="pf-eyebrow">Writing</p>
+          <h2 class="pf-h2">{{ m.writing.title }}</h2>
+          <p class="pf-lead">{{ m.writing.text }}</p>
+          {% if m.writing.topics %}<div class="pf-tags">{% for t in m.writing.topics %}<span class="pf-tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+          <div class="pf-actions">
+            <a class="pf-btn pf-btn--primary" href="{{ m.writing.link }}" target="_blank" rel="noopener">{{ icon("custom/medium") }} Read my articles {{ icon("material/arrow-right") }}</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -207,7 +224,7 @@
   <!-- ================= CERTIFICATIONS & EDUCATION ================= -->
   <section class="pf-section pf-section--alt" id="certifications">
     <div class="pf-wrap">
-      <p class="pf-eyebrow">Certifications & Education</p>
+      <p class="pf-eyebrow">Certifications, awards & education</p>
       <h2 class="pf-h2">Always learning</h2>
       <div class="pf-certs">
         {% for c in m.certifications or [] %}
@@ -215,7 +232,16 @@
             <span class="pf-cert__icon">{{ icon(c.icon or "material/certificate-outline") }}</span>
             <div>
               <h3 class="pf-h3">{{ c.name }}</h3>
-              <span class="pf-cert__status{% if c.status != 'Certified' %} is-progress{% endif %}">{{ c.status }}</span>
+              <span class="pf-cert__status{% if c.status == 'In progress' %} is-progress{% elif c.status != 'Certified' %} is-done{% endif %}">{{ c.status }}</span>
+            </div>
+          </div>
+        {% endfor %}
+        {% for a in m.awards or [] %}
+          <div class="pf-card pf-cert pf-cert--award pf-reveal">
+            <span class="pf-cert__icon">{{ icon("material/trophy-award") }}</span>
+            <div>
+              <h3 class="pf-h3">{{ a.name }}</h3>
+              <span class="pf-cert__detail">{{ a.detail }}</span>
             </div>
           </div>
         {% endfor %}
@@ -246,6 +272,7 @@
           {% if links.linkedin %}<a class="pf-btn pf-btn--primary" href="{{ links.linkedin }}" target="_blank" rel="noopener">{{ icon("fontawesome/brands/linkedin-in") }} Message on LinkedIn</a>{% endif %}
           {% if links.email %}<a class="pf-btn" href="mailto:{{ links.email }}">{{ icon("material/email-outline") }} {{ links.email }}</a>{% endif %}
           {% if links.github %}<a class="pf-btn" href="{{ links.github }}" target="_blank" rel="noopener">{{ icon("fontawesome/brands/github") }} GitHub</a>{% endif %}
+          {% if links.medium %}<a class="pf-btn" href="{{ links.medium }}" target="_blank" rel="noopener">{{ icon("custom/medium") }} Medium</a>{% endif %}
           {% if links.cv %}<a class="pf-btn" href="{{ links.cv | url }}" download>{{ icon("material/download") }} Download CV</a>{% endif %}
         </div>
       </div>
