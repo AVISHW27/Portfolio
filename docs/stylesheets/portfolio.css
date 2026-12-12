@@ -523,3 +523,5 @@ body:has(.pf) .md-top { display: none; }
   margin: .15rem 0 0; font-size: .68rem; color: var(--pf-muted);
 }
 .pf-role__location svg { width: .85rem; height: .85rem; fill: currentcolor; }
+
+.pf-cert__meta { display: block; margin-top: .15rem; }

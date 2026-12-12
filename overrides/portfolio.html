@@ -233,6 +233,7 @@
             <span class="pf-cert__icon">{{ icon(c.icon or "material/certificate-outline") }}</span>
             <div>
               <h3 class="pf-h3">{{ c.name }}</h3>
+              {% if c.issuer or c.date %}<span class="pf-cert__detail pf-cert__meta">{{ c.issuer }}{% if c.issuer and c.date %} · {% endif %}{{ c.date }}</span>{% endif %}
               <span class="pf-cert__status{% if c.status == 'In progress' %} is-progress{% elif c.status != 'Certified' %} is-done{% endif %}">{{ c.status }}</span>
             </div>
           </div>

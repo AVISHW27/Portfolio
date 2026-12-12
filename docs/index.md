@@ -214,17 +214,37 @@ writing:
   link: https://medium.com/@ajay.v0512
 
 # ---------- CERTIFICATIONS, AWARDS & EDUCATION ----------
-# status "In progress" shows an amber badge, anything else a green one
+# issuer and date are optional. status "In progress" shows an amber badge,
+# "Certified" a green one, anything else a grey one
 certifications:
   - name: HashiCorp Certified Terraform Associate
+    issuer: HashiCorp
     icon: simple/terraform
     status: Certified
   - name: AWS Certified Cloud Practitioner
+    issuer: Amazon Web Services
+    date: Apr 2023
     icon: fontawesome/brands/aws
     status: Certified
   - name: Databricks Certified Data Engineer Associate
+    issuer: Databricks
     icon: simple/databricks
     status: In progress
+  - name: Dagster & dbt
+    issuer: Dagster Labs
+    date: Sep 2026
+    icon: material/graph-outline
+    status: Completed
+  - name: dbt Fundamentals
+    issuer: dbt Labs
+    date: Jan 2023
+    icon: material/hammer-wrench
+    status: Completed
+  - name: Databricks Lakehouse Fundamentals
+    issuer: Databricks Academy
+    date: Sep 2023
+    icon: simple/databricks
+    status: Completed
   - name: SQL (Advanced) Certificate
     icon: material/database
     status: Completed
