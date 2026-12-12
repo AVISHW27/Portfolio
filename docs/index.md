@@ -176,13 +176,6 @@ projects:
     tags: [dbt, Databricks, Deployment]
     link: https://github.com/AVISHW27/DBT-project-with-deployment-Dev-Prod
 
-  - title: This portfolio website
-    type: personal
-    icon: material/web
-    description: Built with MkDocs Material and custom HTML, CSS and JavaScript; every push to GitHub rebuilds and deploys it to GitHub Pages through GitHub Actions.
-    tags: [MkDocs, GitHub Actions, GitHub Pages]
-    link: https://github.com/AVISHW27/Portfolio
-
   - title: CTMS legacy modernisation
     type: professional
     icon: material/hospital-building
