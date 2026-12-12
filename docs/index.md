@@ -213,7 +213,7 @@ writing:
   topics: [SQL, Python, PySpark, Databricks, dbt, Airflow, Data Modeling, System Design]
   link: https://medium.com/@ajay.v0512
 
-# ---------- CERTIFICATIONS, AWARDS & EDUCATION ----------
+# ---------- CERTIFICATIONS ----------
 # issuer and date are optional. status "In progress" shows an amber badge,
 # "Certified" a green one, anything else a grey one
 certifications:
@@ -261,12 +261,14 @@ certifications:
     icon: simple/kubernetes
     status: Completed
 
+# ---------- AWARDS ----------
 awards:
   - name: Contextual Master Award
     detail: TCS, Life Sciences unit, for the CTMS legacy modernisation
   - name: Fresco Play Miles Award
     detail: Tata Consultancy Services
 
+# ---------- EDUCATION & LANGUAGES ----------
 education:
   - degree: MCA
     detail: Master of Computer Applications, Shanmugha Arts, Science, Technology and Research Academy

@@ -86,6 +86,8 @@
     <a href="#projects">Projects</a>
     <a href="#writing">Writing</a>
     <a href="#certifications">Certifications</a>
+    <a href="#awards">Awards</a>
+    <a href="#education">Education</a>
     <a href="#contact">Contact</a>
   </nav>
 
@@ -222,13 +224,14 @@
   </section>
   {% endif %}
 
-  <!-- ================= CERTIFICATIONS & EDUCATION ================= -->
+  <!-- ================= CERTIFICATIONS ================= -->
+  {% if m.certifications %}
   <section class="pf-section pf-section--alt" id="certifications">
     <div class="pf-wrap">
-      <p class="pf-eyebrow">Certifications, awards & education</p>
+      <p class="pf-eyebrow">Certifications</p>
       <h2 class="pf-h2">Always learning</h2>
       <div class="pf-certs">
-        {% for c in m.certifications or [] %}
+        {% for c in m.certifications %}
           <div class="pf-card pf-cert pf-reveal">
             <span class="pf-cert__icon">{{ icon(c.icon or "material/certificate-outline") }}</span>
             <div>
@@ -238,7 +241,19 @@
             </div>
           </div>
         {% endfor %}
-        {% for a in m.awards or [] %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- ================= AWARDS ================= -->
+  {% if m.awards %}
+  <section class="pf-section" id="awards">
+    <div class="pf-wrap">
+      <p class="pf-eyebrow">Awards</p>
+      <h2 class="pf-h2">Recognition</h2>
+      <div class="pf-certs">
+        {% for a in m.awards %}
           <div class="pf-card pf-cert pf-cert--award pf-reveal">
             <span class="pf-cert__icon">{{ icon("material/trophy-award") }}</span>
             <div>
@@ -247,6 +262,18 @@
             </div>
           </div>
         {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- ================= EDUCATION & LANGUAGES ================= -->
+  {% if m.education or m.languages %}
+  <section class="pf-section pf-section--alt" id="education">
+    <div class="pf-wrap">
+      <p class="pf-eyebrow">Education</p>
+      <h2 class="pf-h2">Where I studied</h2>
+      <div class="pf-certs">
         {% for ed in m.education or [] %}
           <div class="pf-card pf-cert pf-reveal">
             <span class="pf-cert__icon">{{ icon("material/school-outline") }}</span>
@@ -262,6 +289,7 @@
       {% endif %}
     </div>
   </section>
+  {% endif %}
 
   <!-- ================= CONTACT ================= -->
   <section class="pf-section" id="contact">
